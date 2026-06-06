@@ -19,10 +19,31 @@ sudo pixelbook-led-control.sh auto   # 恢复自动模式
 sudo pixelbook-led-control.sh status # 查看状态
 ```
 
-### 2. 键盘背光快捷键
+### 2. 键盘映射（keyd）
 
-- **F11**: 降低键盘背光亮度
-- **F12**: 增加键盘背光亮度
+还原 Chrome OS 顶部按键图标功能，同时将 **Search 键**映射为 **CapsLock**。
+
+| 顶部按键 | 功能 |
+|----------|------|
+| Esc | Esc |
+| ← | 后退（Alt+左方向键）|
+| ↻ | 刷新（F5）|
+| ⛶ | 全屏（F11）|
+| ⊞ | 多任务 / Activities Overview（Alt+F1）|
+| ☼- | 亮度降低 |
+| ☼+ | 亮度提高 |
+| ⏯ | 播放/暂停 |
+| 🔇 | 静音 |
+| 🔉- | 音量降低 |
+| 🔉+ | 音量提高 |
+
+```bash
+# 手动应用 keyd 配置
+sudo cp keyd-pixelbook.conf /etc/keyd/default.conf
+sudo keyd reload
+```
+
+> **注意**：键盘背光控制不再绑定到 F11/F12，如需调节背光请直接运行 `kbd-backlight-control.sh down|up`。
 
 ### 3. 温度监控
 

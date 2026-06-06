@@ -11,16 +11,16 @@ sudo cp kbd-backlight-control.sh /usr/local/bin/
 sudo chmod +x /usr/local/bin/pixelbook-led-control.sh
 sudo chmod +x /usr/local/bin/kbd-backlight-control.sh
 
-# 安装 keyd 配置
+# 安装 keyd 配置（Chrome OS 顶部按键功能还原 + Search→CapsLock）
 sudo cp keyd-pixelbook.conf /etc/keyd/default.conf
 sudo keyd reload
 
 echo "[1/3] LED 控制脚本已安装"
 echo "  用法: sudo pixelbook-led-control.sh {on|off|red|green|blue|yellow|white|amber|auto|status}"
 
-echo "[2/3] 键盘背光快捷键已配置"
-echo "  F11: 降低背光"
-echo "  F12: 增加背光"
+echo "[2/3] keyd 键盘映射已配置"
+echo "  Search 键 → CapsLock"
+echo "  顶部按键 → Chrome OS 图标功能（Esc/后退/刷新/全屏/多任务/亮度/播放/音量）"
 
 echo "[3/3] 温度监控"
 echo "  运行 ./install-lm-sensors.sh 安装 lm_sensors"
